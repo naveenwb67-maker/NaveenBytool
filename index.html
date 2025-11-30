@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UID Editing Tool — Craftland / Map UID Extractor</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Upload .bytes/.txt file and extract UID, HEX and map settings. Simple editor to copy and download results." />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="logo.svg" alt="logo" class="logo" />
+        <div>
+          <h1>UID Editing Tool</h1>
+          <small>Extract UIDs • HEX • Map settings — Simple & Safe</small>
+        </div>
+      </div>
+      <nav>
+        <button id="helpBtn" class="ghost">Help</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card upload-card">
+        <h2>File Upload</h2>
+        <p class="muted">Select a <strong>.bytes</strong> / <strong>.txt</strong> / <strong>.dat</strong> file. Script will try to extract readable UIDs and HEX codes.</p>
+
+        <label class="dropzone" id="dropzone">
+          <input id="fileInput" type="file" accept=".bytes,.txt,.dat,.json,application/octet-stream" />
+          <div>
+            <strong>Browse file</strong> or drag & drop here
+            <div class="small muted">Max file size depends on your browser</div>
+          </div>
+        </label>
+
+        <div class="options">
+          <label><input id="autoDetect" type="checkbox" checked /> Auto-detect UID/HEX patterns</label>
+          <label><input id="showAll" type="checkbox" /> Show all readable lines</label>
+        </div>
+
+        <div class="actions">
+          <button id="parseBtn" class="primary" disabled>Parse File</button>
+          <button id="clearBtn" class="secondary" disabled>Clear</button>
+          <button id="downloadBtn" class="secondary" disabled>Download .txt</button>
+        </div>
+
+        <div id="status" class="status" aria-live="polite"></div>
+      </section>
+
+      <section id="results" class="card results" style="display:none;">
+        <h2>Results</h2>
+
+        <div class="grid">
+          <div>
+            <h3>UIDs</h3>
+            <textarea id="uids" class="box" readonly>—</textarea>
+          </div>
+          <div>
+            <h3>HEX Codes</h3>
+            <textarea id="hexs" class="box" readonly>—</textarea>
+          </div>
+          <div style="grid-column:1 / -1;">
+            <h3>Readable / Map Settings</h3>
+            <textarea id="other" class="box large" readonly></textarea>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="copyBtn" class="primary">Copy All</button>
+          <button id="editBtn" class="ghost">Open Editor</button>
+          <button id="downloadResults" class="secondary">Download Results</button>
+        </div>
+      </section>
+
+      <section id="editorModal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+          <header>
+            <h3>Edit Extracted Data</h3>
+            <button id="closeEditor" class="close">&times;</button>
+          </header>
+          <div class="modal-body">
+            <label>UIDs (one per line)</label>
+            <textarea id="editUIDs" class="box"></textarea>
+            <label>HEX Codes (one per line)</label>
+            <textarea id="editHEX" class="box"></textarea>
+          </div>
+          <footer>
+            <button id="saveEdit" class="primary">Save</button>
+            <button id="cancelEdit" class="secondary">Cancel</button>
+          </footer>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <small>Made with ♥ — UID Editing Tool • Shah G Creator</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
